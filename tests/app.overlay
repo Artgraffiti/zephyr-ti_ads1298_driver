@@ -1,0 +1,29 @@
+/ {
+	zephyr,user {
+		io-channels = <&ads 0>;
+	};
+};
+
+&spi0 {
+	ads: adc@0 {
+		compatible = "ti,ads1298";
+		reg = <0>;
+		#io-channel-cells = <1>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		spi-max-frequency = <4000000>;
+		drdy-gpios = <&gpio0 4 GPIO_ACTIVE_LOW>;
+		pwdn-gpios = <&gpio0 5 GPIO_ACTIVE_LOW>;
+		reset-gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;
+		start-gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
+
+		channel@0 {
+			reg = <0>;
+			zephyr,gain = "ADC_GAIN_1";
+			zephyr,reference = "ADC_REF_INTERNAL";
+			zephyr,acquisition-time = <0>;
+			zephyr,differential;
+			zephyr,resolution = <24>;
+		};
+	};
+};

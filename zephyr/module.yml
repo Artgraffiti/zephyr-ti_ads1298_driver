@@ -1,0 +1,6 @@
+name: ads1298_port
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .

@@ -1,0 +1,31 @@
+description: TI ADS1298 eight-channel simultaneous-sampling ADC
+compatible: "ti,ads1298"
+include: [adc-controller.yaml, spi-device.yaml]
+
+properties:
+  "#io-channel-cells":
+    const: 1
+  drdy-gpios:
+    type: phandle-array
+    required: true
+    description: Active-low data-ready output
+  pwdn-gpios:
+    type: phandle-array
+    required: true
+    description: Active-low power-down input
+  reset-gpios:
+    type: phandle-array
+    required: true
+    description: Active-low hardware reset input
+  start-gpios:
+    type: phandle-array
+    required: true
+    description: Active-high conversion start input
+  timestamp-counter:
+    type: phandle
+    description: |
+      Optional free-running 1 MHz up-counter of at least 32 bits for DRDY timestamps.
+      When omitted, timestamps have the resolution of the Zephyr system clock.
+
+io-channel-cells:
+  - input

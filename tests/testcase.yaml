@@ -1,0 +1,5 @@
+tests:
+  drivers.adc.ads1298_port:
+    platform_allow: native_sim/native/64
+    tags: adc
+    harness: ztest

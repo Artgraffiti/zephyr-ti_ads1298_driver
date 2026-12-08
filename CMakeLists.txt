@@ -1,0 +1,5 @@
+if(CONFIG_ADS1298)
+  zephyr_library_named(ads1298_port)
+  zephyr_library_sources(ads1298_port.c)
+  zephyr_include_directories(.)
+endif()
